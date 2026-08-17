@@ -1,0 +1,402 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-primary: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --font-body: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-primary);
+    font-size: 16px;
+    letter-spacing: -0.01em;
+  }
+
+  body {
+    font-family: var(--font-primary);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-weight: 400;
+    line-height: 1.65;
+  }
+
+  /* Refined, Slightly Thinner Modern Typography Hierarchy for Headings */
+  h1, .h1 {
+    font-family: var(--font-primary);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+  }
+
+  h2, .h2 {
+    font-family: var(--font-primary);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+
+  h3, .h3 {
+    font-family: var(--font-primary);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.35;
+  }
+
+  h4, h5, h6 {
+    font-family: var(--font-primary);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  /* Content & Body Text: Clear, Legible, Comfortable Weight */
+  p {
+    font-weight: 400;
+    line-height: 1.7;
+  }
+
+  strong, b {
+    font-weight: 600;
+  }
+
+  code, pre, .font-mono, kbd, samp {
+    font-family: var(--font-mono);
+    font-feature-settings: 'zero', 'tnum', 'ss01';
+  }
+
+  button, input, select, textarea {
+    font-family: inherit;
+    letter-spacing: inherit;
+  }
+}
+
+/* ========================================================================= */
+/* Ambient Seismic Animations & Live Pulsing Backgrounds                     */
+/* ========================================================================= */
+
+/* Seismic Grid Lines */
+.bg-seismic-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+}
+
+.dark .bg-seismic-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(51, 65, 85, 0.25) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(51, 65, 85, 0.25) 1px, transparent 1px);
+}
+
+/* Ambient Radial Glow */
+.bg-seismic-radial {
+  background: radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.12) 0%, rgba(59, 130, 246, 0.05) 45%, transparent 70%);
+}
+
+.dark .bg-seismic-radial {
+  background: radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.15) 0%, rgba(30, 58, 138, 0.2) 45%, transparent 70%);
+}
+
+/* Smooth Interactive Card Hover */
+.seismic-card {
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease;
+}
+.seismic-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px -8px rgba(15, 23, 42, 0.12), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+}
+.dark .seismic-card:hover {
+  box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.45), 0 0 18px 2px rgba(59, 130, 246, 0.12);
+}
+
+/* Radar Sweep Line Animation */
+.radar-scanner-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #3b82f6, #f59e0b, transparent);
+  animation: radar-sweep 4s ease-in-out infinite;
+  opacity: 0.75;
+}
+
+@keyframes radar-sweep {
+  0% {
+    top: 0%;
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  100% {
+    top: 100%;
+    opacity: 0.1;
+  }
+}
+
+/* Live Ticker Animation */
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 35s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* ========================================================================= */
+/* Custom Leaflet Map styling & Magnitude-Specific Epicenter Animations       */
+/* ========================================================================= */
+
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  background-color: #0b1120;
+  font-family: inherit;
+}
+
+.leaflet-popup-content-wrapper {
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 1rem;
+  box-shadow: 0 25px 35px -5px rgba(0, 0, 0, 0.28), 0 10px 15px -6px rgba(0, 0, 0, 0.15);
+  padding: 0.35rem;
+}
+
+.dark .leaflet-popup-content-wrapper {
+  background: #131f37;
+  color: #f8fafc;
+  border: 1px solid #334155;
+}
+
+.leaflet-popup-tip {
+  background: #ffffff;
+}
+
+.dark .leaflet-popup-tip {
+  background: #131f37;
+}
+
+/* Base earthquake marker animation setup */
+.pulse-quake-marker {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.2s ease, filter 0.2s ease;
+  cursor: pointer;
+}
+
+.pulse-quake-marker:hover {
+  transform: scale(1.35) !important;
+  stroke: #ffffff !important;
+  stroke-width: 3px !important;
+  stroke-opacity: 1 !important;
+  filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.95)) !important;
+}
+
+/* Magnitude >= 8.0 Catastrophic: Ultra-fast intense violet shockwave */
+.quake-pulse-purple {
+  animation: pulse-purple 1.1s infinite cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Magnitude 7.0 - 7.9 Major: Urgent expanding ruby-red wave */
+.quake-pulse-red {
+  animation: pulse-red 1.4s infinite cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Magnitude 6.0 - 6.9 Strong: Energetic fiery orange ripple */
+.quake-pulse-orange {
+  animation: pulse-orange 1.8s infinite ease-in-out;
+}
+
+/* Magnitude 5.0 - 5.9 Moderate: Resonant solar amber pulse */
+.quake-pulse-amber {
+  animation: pulse-amber 2.2s infinite ease-in-out;
+}
+
+/* Magnitude 4.0 - 4.9 Light: Steady cyan shimmer wave */
+.quake-pulse-cyan {
+  animation: pulse-cyan 2.7s infinite ease-in-out;
+}
+
+/* Magnitude < 4.0 Minor: Gentle emerald green ambient breathing */
+.quake-pulse-green {
+  animation: pulse-green 3.3s infinite ease-in-out;
+}
+
+@keyframes pulse-purple {
+  0% {
+    transform: scale(0.92);
+    filter: drop-shadow(0 0 4px rgba(168, 85, 247, 0.9));
+    stroke-width: 2px;
+    stroke: #ffffff;
+  }
+  50% {
+    transform: scale(1.22);
+    filter: drop-shadow(0 0 16px rgba(192, 38, 211, 1)) drop-shadow(0 0 28px rgba(147, 51, 234, 0.8));
+    stroke-width: 5px;
+    stroke: #fdf4ff;
+  }
+  100% {
+    transform: scale(0.92);
+    filter: drop-shadow(0 0 4px rgba(168, 85, 247, 0.9));
+    stroke-width: 2px;
+    stroke: #ffffff;
+  }
+}
+
+@keyframes pulse-red {
+  0% {
+    transform: scale(0.94);
+    filter: drop-shadow(0 0 3px rgba(239, 68, 68, 0.85));
+    stroke-width: 2px;
+    stroke: #ffffff;
+  }
+  50% {
+    transform: scale(1.2);
+    filter: drop-shadow(0 0 14px rgba(239, 68, 68, 1)) drop-shadow(0 0 22px rgba(220, 38, 38, 0.7));
+    stroke-width: 4.5px;
+    stroke: #ffffff;
+  }
+  100% {
+    transform: scale(0.94);
+    filter: drop-shadow(0 0 3px rgba(239, 68, 68, 0.85));
+    stroke-width: 2px;
+    stroke: #ffffff;
+  }
+}
+
+@keyframes pulse-orange {
+  0% {
+    transform: scale(0.95);
+    filter: drop-shadow(0 0 2.5px rgba(249, 115, 22, 0.8));
+    stroke-width: 1.8px;
+  }
+  50% {
+    transform: scale(1.15);
+    filter: drop-shadow(0 0 10px rgba(249, 115, 22, 0.95)) drop-shadow(0 0 16px rgba(234, 88, 12, 0.6));
+    stroke-width: 3.8px;
+    stroke: #ffffff;
+  }
+  100% {
+    transform: scale(0.95);
+    filter: drop-shadow(0 0 2.5px rgba(249, 115, 22, 0.8));
+    stroke-width: 1.8px;
+  }
+}
+
+@keyframes pulse-amber {
+  0% {
+    transform: scale(0.96);
+    filter: drop-shadow(0 0 2px rgba(245, 158, 11, 0.75));
+    stroke-width: 1.5px;
+  }
+  50% {
+    transform: scale(1.12);
+    filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.9)) drop-shadow(0 0 13px rgba(217, 119, 6, 0.5));
+    stroke-width: 3.2px;
+    stroke: #ffffff;
+  }
+  100% {
+    transform: scale(0.96);
+    filter: drop-shadow(0 0 2px rgba(245, 158, 11, 0.75));
+    stroke-width: 1.5px;
+  }
+}
+
+@keyframes pulse-cyan {
+  0% {
+    transform: scale(0.97);
+    filter: drop-shadow(0 0 1.5px rgba(6, 182, 212, 0.7));
+    stroke-width: 1.2px;
+  }
+  50% {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 6.5px rgba(6, 182, 212, 0.85));
+    stroke-width: 2.8px;
+    stroke: #ffffff;
+  }
+  100% {
+    transform: scale(0.97);
+    filter: drop-shadow(0 0 1.5px rgba(6, 182, 212, 0.7));
+    stroke-width: 1.2px;
+  }
+}
+
+@keyframes pulse-green {
+  0% {
+    transform: scale(0.98);
+    filter: drop-shadow(0 0 1px rgba(16, 185, 129, 0.6));
+    stroke-width: 1px;
+  }
+  50% {
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 5px rgba(16, 185, 129, 0.8));
+    stroke-width: 2.2px;
+    stroke: #ffffff;
+  }
+  100% {
+    transform: scale(0.98);
+    filter: drop-shadow(0 0 1px rgba(16, 185, 129, 0.6));
+    stroke-width: 1px;
+  }
+}
+
+/* Tooltips */
+.plate-tooltip {
+  background-color: rgba(15, 23, 42, 0.94);
+  color: #f87171;
+  border: 1px solid #dc2626;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 4px 10px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+}
+
+.fault-tooltip {
+  background-color: rgba(15, 23, 42, 0.94);
+  color: #fb923c;
+  border: 1px solid #f97316;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 4px 10px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+}
+
+.subduction-tooltip {
+  background-color: rgba(15, 23, 42, 0.94);
+  color: #fb7185;
+  border: 1px solid #e11d48;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 4px 10px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+}
+
+.ridge-tooltip {
+  background-color: rgba(15, 23, 42, 0.94);
+  color: #38bdf8;
+  border: 1px solid #06b6d4;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 4px 10px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+}

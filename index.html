@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary SEO Meta Tags -->
+    <title>Earthquake Update — Live World Earthquake Tracker &amp; Seismic News</title>
+    <meta name="title" content="Earthquake Update — Live World Earthquake Tracker &amp; Seismic News" />
+    <meta name="description" content="Real-time global earthquake monitoring and live seismic tracker. Interactive world map, USGS &amp; EMSC live feeds, magnitude ratings, hypocenter coordinates, safety advisories, and geological plate analysis." />
+    <meta name="keywords" content="earthquake update, live earthquake tracker, recent earthquakes worldwide, biggest earthquakes today, seismic map, usgs live earthquakes, earth tremor, tectonic plate boundary, subduction zone, epicenter coordinates, earthquake alert" />
+    <meta name="author" content="Earthquake Update Monitoring Network" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <link rel="canonical" href="https://earthquakeupdate.org/" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://earthquakeupdate.org/" />
+    <meta property="og:title" content="Earthquake Update — Live World Earthquake Tracker &amp; Seismic News" />
+    <meta property="og:description" content="Track worldwide earthquakes in real-time with high-resolution interactive maps, USGS &amp; EMSC telemetry, tectonic fault boundaries, and citizen felt reports." />
+    <meta property="og:site_name" content="Earthquake Update" />
+
+    <!-- Twitter / X -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:title" content="Earthquake Update — Live World Earthquake Tracker &amp; Seismic News" />
+    <meta property="twitter:description" content="Track worldwide earthquakes in real-time with high-resolution interactive maps and geological alerts." />
+
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Global JSON-LD Schema.org SEO Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Earthquake Update",
+      "url": "https://earthquakeupdate.org/",
+      "description": "Real-time global earthquake monitoring and live seismic tracker with interactive map and geological telemetry.",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://earthquakeupdate.org/?search={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "DataCatalog",
+      "name": "Global Real-Time Seismic Catalog",
+      "description": "Continuous live seismic activity feeds sourced directly from USGS and EMSC international monitoring stations.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Earthquake Update Network"
+      }
+    }
+    </script>
+  </head>
+  <body class="bg-slate-50 text-slate-900 dark:bg-[#0b1120] dark:text-slate-100 antialiased selection:bg-amber-500 selection:text-white transition-colors duration-300">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

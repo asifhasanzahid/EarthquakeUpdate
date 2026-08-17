@@ -1,0 +1,10 @@
+{
+  "name": "Remix Monday Remix EarthquakeUpdate",
+  "description": "Real-time global earthquake monitoring and live seismic tracker with interactive map, USGS/EMSC feeds, historical records, and geological analysis.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
